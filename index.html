@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奧地利與德國 12日深度旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        muji: {
+                            bg: '#f9f8f6',
+                            text: '#4a4a4a',
+                            accent: '#8e7f70',
+                            light: '#e6e4df',
+                            card: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #f9f8f6; color: #4a4a4a; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #8e7f70;
+            border: 2px solid #f9f8f6;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <header class="relative w-full h-64 overflow-hidden shadow-md">
+        <img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cover" class="absolute inset-0 w-full h-full object-cover opacity-80">
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4">
+            <h1 class="text-3xl font-bold tracking-widest mb-2" data-zh="中歐十二日旅" data-en="Central Europe 12 Days">中歐十二日旅</h1>
+            <p class="text-sm font-light tracking-wider" data-zh="奧地利 ╳ 德國｜極簡質旅行程表" data-en="Austria & Germany | Minimalist Itinerary">奧地利 ╳ 德國｜極簡質旅行程表</p>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 z-40 bg-muji-bg/95 backdrop-blur-sm border-b border-muji-light shadow-sm">
+        <div class="flex overflow-x-auto hide-scrollbar px-4 py-3 space-x-2 whitespace-nowrap">
+            <button onclick="switchTab('day1')" class="tab-btn active px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-accent text-white" id="btn-day1">Day 1</button>
+            <button onclick="switchTab('day2')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day2">Day 2</button>
+            <button onclick="switchTab('day3')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day3">Day 3</button>
+            <button onclick="switchTab('day4')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day4">Day 4</button>
+            <button onclick="switchTab('day5')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day5">Day 5</button>
+            <button onclick="switchTab('day6')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day6">Day 6</button>
+            <button onclick="switchTab('day7')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day7">Day 7</button>
+            <button onclick="switchTab('day8')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day8">Day 8</button>
+            <button onclick="switchTab('day9')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day9">Day 9</button>
+            <button onclick="switchTab('day10')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day10">Day 10</button>
+            <button onclick="switchTab('day11')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day11">Day 11</button>
+            <button onclick="switchTab('day12')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-muji-light text-muji-text hover:bg-muji-accent hover:text-white" id="btn-day12">Day 12</button>
+            <button onclick="switchTab('immigration')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-stone-300 text-stone-800 hover:bg-muji-accent hover:text-white" id="btn-immigration"><i class="fa-solid fa-passport mr-1"></i> 通關總表</button>
+            <button onclick="switchTab('tools')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-stone-300 text-stone-800 hover:bg-muji-accent hover:text-white" id="btn-tools"><i class="fa-solid fa-suitcase mr-1"></i> 實用工具</button>
+        </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto p-4">
+
+        <div id="day1" class="tab-content active">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3 text-muji-text">7/26 (日)｜維也納市區</h2>
+            <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Vienna">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">07:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-plane-arrival w-5 text-center mr-2 text-stone-400"></i>抵達與入境維也納</div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-train w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Wien+Hbf" target="_blank" class="text-muji-accent underline underline-offset-2">維也納中央火車站 (Wien Hbf) 寄放行李</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:15</div>
+                    <div class="font-medium"><i class="fa-solid fa-landmark w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Schloss+Belvedere+Vienna" target="_blank" class="text-muji-accent underline">美景宮 (Schloss Belvedere)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Art+Corner+Restaurant+Vienna" target="_blank" class="text-muji-accent underline">Art Corner Restaurant</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Karlskirche+Vienna" target="_blank" class="text-muji-accent underline">卡爾教堂 (Karlskirche)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">15:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Peterskirche+Vienna" target="_blank" class="text-muji-accent underline">聖彼得教堂 (Peterskirche)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-monument w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Pestsaule+Vienna" target="_blank" class="text-muji-accent underline">黑死病紀念柱 (Pestsäule)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:45</div>
+                    <div class="font-medium cursor-pointer" onclick="openTaxiModal('Austria Trend Hotel Europa Wien', 'Kärntner Straße 18, 1010 Wien, Austria')">
+                        <i class="fa-solid fa-bed w-5 text-center mr-2 text-stone-400"></i>住宿：<span class="text-muji-accent underline decoration-dashed">歐洲維也納奧地利流行酒店 (點擊顯示司機卡)</span>
+                    </div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">18:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Plachuttas+Neuer+Markt+Vienna" target="_blank" class="text-muji-accent underline">Plachuttas Neuer Markt</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day2" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">7/27 (一)｜維也納 ➔ 薩爾斯堡</h2>
+            <img src="https://images.unsplash.com/photo-1596706780777-62a21e428f64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Salzburg">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-hot w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=Cafe+Frauenhuber+Vienna" target="_blank" class="text-muji-accent underline">Café Frauenhuber</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-camera w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Vienna+Rathaus" target="_blank" class="text-muji-accent underline">市政廳、國會大廈</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">11:15</div>
+                    <div class="font-medium"><i class="fa-brands fa-fort-awesome w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Hofburg+Vienna" target="_blank" class="text-muji-accent underline">霍夫堡</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Green+Door+Bistro+Vienna" target="_blank" class="text-muji-accent underline">Green Door Bistro</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-building-columns w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Kunsthistorisches+Museum+Vienna" target="_blank" class="text-muji-accent underline">藝術史博物館</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=MiloSun+Asian+Kitchen" target="_blank" class="text-muji-accent underline">MiloSun Asian Kitchen</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">19:00</div>
+                    <div class="font-medium cursor-pointer" onclick="openTaxiModal('Austria Trend Hotel Europa Wien', 'Kärntner Straße 18, 1010 Wien, Austria')">
+                        <i class="fa-solid fa-bed w-5 text-center mr-2 text-stone-400"></i>返回飯店
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day3" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">7/28 (二)｜維也納皇城漫遊</h2>
+            <img src="https://images.unsplash.com/photo-1602492659345-2f961e6878b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Hofburg">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-fish w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=NORDSEE+Kärntnerstraße+Vienna" target="_blank" class="text-muji-accent underline">NORDSEE Wien Kärntnerstr</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-book-open w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Austrian+National+Library" target="_blank" class="text-muji-accent underline">奧地利國家圖書館 (State Hall)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-crown w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Sisi+Museum+Vienna" target="_blank" class="text-muji-accent underline">茜茜公主博物館 (Sisi Museum)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-leaf w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Veggiezz+Opernring+Vienna" target="_blank" class="text-muji-accent underline">Veggiezz (Opernring)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">19:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-music w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Vienna+State+Opera" target="_blank" class="text-muji-accent underline">維也納國家歌劇院</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day4" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">7/29 (三)｜薩爾茲堡老城</h2>
+            <img src="https://images.unsplash.com/photo-1549429598-a32cc08d1326?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Salzburg">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-train-subway w-5 text-center mr-2 text-stone-400"></i>搭乘 ÖBB / Westbahn 出發薩爾茲堡</div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">11:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Shan+China+Restaurant+Salzburg" target="_blank" class="text-muji-accent underline">Shan, China Restaurant</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:00</div>
+                    <div class="font-medium"><i class="fa-brands fa-pagelines w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Mirabell+Palace+Salzburg" target="_blank" class="text-muji-accent underline">米拉貝爾宮 (Mirabell Palace)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-bridge-water w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Makartsteg+Salzburg" target="_blank" class="text-muji-accent underline">愛情鎖橋 (Makartsteg)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:45</div>
+                    <div class="font-medium"><i class="fa-solid fa-store w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Getreidegasse+Salzburg" target="_blank" class="text-muji-accent underline">糧食胡同 (Getreidegasse)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-map-location-dot w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Mozartplatz+Salzburg" target="_blank" class="text-muji-accent underline">莫札特廣場 (Mozartplatz)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-pizza-slice w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Ristorante+Pizzeria+Magno+Salzburg" target="_blank" class="text-muji-accent underline">Ristorante Pizzeria Magno</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">19:30</div>
+                    <div class="font-medium cursor-pointer" onclick="openTaxiModal('master Mirabell', 'Paris-Lodron-Straße 1, 5020 Salzburg, Austria')">
+                        <i class="fa-solid fa-bed w-5 text-center mr-2 text-stone-400"></i>住宿：<span class="text-muji-accent underline decoration-dashed">master Mirabell (點擊卡片)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day5" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">7/30 (四)｜主教城與要塞</h2>
+            <img src="https://images.unsplash.com/photo-1601614749419-74d75ebcd066?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Hohensalzburg">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-saucer w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=Gaumenfreund+Salzburg" target="_blank" class="text-muji-accent underline">Gaumenfreund</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Salzburg+Cathedral" target="_blank" class="text-muji-accent underline">薩爾茲堡大教堂</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-chess-rook w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Salzburg+Residenz" target="_blank" class="text-muji-accent underline">薩爾茲堡主教宮</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Cafe-Restaurant+Nussbaumer" target="_blank" class="text-muji-accent underline">Cafe-Restaurant Nussbaumer</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:45</div>
+                    <div class="font-medium"><i class="fa-brands fa-fort-awesome w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Hohensalzburg+Fortress" target="_blank" class="text-muji-accent underline">霍亨薩爾茲堡要塞 (含纜車)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-beer-mug-empty w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Pauli+Stubm+Salzburg" target="_blank" class="text-muji-accent underline">Pauli Stubm</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day6" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">7/31 (五)｜仙境國王湖與慕尼黑</h2>
+            <img src="https://images.unsplash.com/photo-1502476579624-a28a38b1cd56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Konigssee">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">08:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-hot w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=IMLAUER+Sky+Bar+Restaurant+Salzburg" target="_blank" class="text-muji-accent underline">IMLAUER Sky Bar</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-water w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Konigssee" target="_blank" class="text-muji-accent underline">國王湖 (Königssee) 乘電動船</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-car w-5 text-center mr-2 text-stone-400"></i>抵達慕尼黑 (Munich)</div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-building w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Marienplatz+Munich" target="_blank" class="text-muji-accent underline">瑪麗亞廣場 + 新市政廳</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Wildmosers+Restaurant+Marienplatz" target="_blank" class="text-muji-accent underline">Wildmosers am Marienplatz</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day7" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">8/1 (六)｜慕尼黑藝術與歷史</h2>
+            <img src="https://images.unsplash.com/photo-1598977123118-4e30ba3c4f5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Munich">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-hot w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=TAMBOSI+Munich" target="_blank" class="text-muji-accent underline">TAMBOSI</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-chess-rook w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Munich+Residenz" target="_blank" class="text-muji-accent underline">慕尼黑王宮 (Munich Residenz)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Spatenhaus+an+der+Oper" target="_blank" class="text-muji-accent underline">Spatenhaus an der Oper</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-palette w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Alte+Pinakothek+Munich" target="_blank" class="text-muji-accent underline">老繪畫陳列館 (Alte Pinakothek)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Asamkirche+Munich" target="_blank" class="text-muji-accent underline">阿薩姆教堂 (Asamkirche)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">18:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-sushi w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Sushi+Tomo+Oberanger+Munich" target="_blank" class="text-muji-accent underline">Sushi Tomo Oberanger München</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day8" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">8/2 (日)｜童話新天鵝堡</h2>
+            <img src="https://images.unsplash.com/photo-1549888998-fdf960cdcc7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Neuschwanstein">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">08:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-cookie w-5 text-center mr-2 text-stone-400"></i>早餐：Hausgemachte Quarkbällchen</div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-brands fa-fort-awesome w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Neuschwanstein+Castle" target="_blank" class="text-muji-accent underline">新天鵝堡、瑪麗恩橋、阿爾卑斯湖</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Alpenrose+am+See+Hohenschwangau" target="_blank" class="text-muji-accent underline">Alpenrose am See</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">15:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-train w-5 text-center mr-2 text-stone-400"></i>返回慕尼黑市區</div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">17:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-tree w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Englischer+Garten+Munich" target="_blank" class="text-muji-accent underline">英國花園 (Englischer Garten)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">18:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-pizza-slice w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=L'Osteria+München+Bogenhausen" target="_blank" class="text-muji-accent underline">L'Osteria München Bogenhausen</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day9" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">8/3 (一)｜紐倫堡歷史核心</h2>
+            <img src="https://images.unsplash.com/photo-1596706780777-62a21e428f64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Nuremberg">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-hot w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=POCKETS+Cafe+Nuremberg" target="_blank" class="text-muji-accent underline">POCKETS Café</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">11:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Hauptmarkt+Nuremberg" target="_blank" class="text-muji-accent underline">聖母教堂 + 中央廣場 + 美泉</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Kaspar+Schmauser+Nürnberg" target="_blank" class="text-muji-accent underline">Kaspar Schmauser</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:45</div>
+                    <div class="font-medium"><i class="fa-brands fa-fort-awesome w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Nuremberg+Castle" target="_blank" class="text-muji-accent underline">紐倫堡城堡 (皇帝堡)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:20</div>
+                    <div class="font-medium"><i class="fa-solid fa-scale-balanced w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Memorium+Nuremberg+Trials" target="_blank" class="text-muji-accent underline">紐倫堡審判博物館</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">18:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-burger w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Elyar's+Döner+Weststadt+Nuremberg" target="_blank" class="text-muji-accent underline">Elyar's Döner Weststadt</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day10" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">8/4 (二)｜工匠老城與木桁架巷弄</h2>
+            <img src="https://images.unsplash.com/photo-1620606132717-3dd4ff1b95ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Nuremberg Streets">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-hot w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=FIVE+Diner+Nürnberg" target="_blank" class="text-muji-accent underline">FIVE Diner I Obstmarkt 5</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-building-columns w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Fembohaus+Nuremberg" target="_blank" class="text-muji-accent underline">紐倫堡市立博物館 (Fembohaus)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-utensils w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Laurentius+Café-Restaurant+Nuremberg" target="_blank" class="text-muji-accent underline">Laurentius Café-Restaurant</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=St.+Lorenz+Nuremberg" target="_blank" class="text-muji-accent underline">聖羅倫茲教堂</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">15:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-hammer w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Handwerkerhof+Nuremberg" target="_blank" class="text-muji-accent underline">工匠廣場 (Handwerkerhof)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">16:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-house-chimney-window w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Weissgerbergasse+Nuremberg" target="_blank" class="text-muji-accent underline">魏斯貝格巷 (Weißgerbergasse)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">18:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-beer-mug-empty w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Finyas+Taverne+Nuremberg" target="_blank" class="text-muji-accent underline">Finyas Taverne in der Altstadt</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day11" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">8/5 (三)｜博物館與河畔時光</h2>
+            <img src="https://images.unsplash.com/photo-1549429598-a32cc08d1326?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Nuremberg River">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">09:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-mug-hot w-5 text-center mr-2 text-stone-400"></i>早餐：<a href="https://maps.google.com/?q=Kostbar+Nürnberg" target="_blank" class="text-muji-accent underline">Kostbar Café</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">10:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-building-columns w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Germanisches+Nationalmuseum" target="_blank" class="text-muji-accent underline">日耳曼國家博物館</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">12:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-wine-glass w-5 text-center mr-2 text-stone-400"></i>午餐：<a href="https://maps.google.com/?q=Trodelstuben+Nuremberg" target="_blank" class="text-muji-accent underline">Trödelstuben (Wein- und Bierstuben)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">13:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-bridge-water w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=Maxbrücke+Nuremberg" target="_blank" class="text-muji-accent underline">Maxbrücke (馬克斯橋)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">14:30</div>
+                    <div class="font-medium"><i class="fa-solid fa-church w-5 text-center mr-2 text-stone-400"></i><a href="https://maps.google.com/?q=St.+Sebaldus+Nuremberg" target="_blank" class="text-muji-accent underline">聖塞巴都堂 (St. Sebaldus)</a></div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">18:00</div>
+                    <div class="font-medium"><i class="fa-solid fa-hotdog w-5 text-center mr-2 text-stone-400"></i>晚餐：<a href="https://maps.google.com/?q=Bratwursthäusle+bei+St.+Sebald" target="_blank" class="text-muji-accent underline">Bratwursthäusle bei St. Sebald</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="day12" class="tab-content">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3">8/6 (四)｜賦歸</h2>
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover rounded-xl mb-6 shadow-sm" alt="Airport">
+            <div class="bg-muji-card rounded-xl p-5 shadow-sm border border-muji-light relative border-l-2 ml-2">
+                <div class="timeline-item relative pl-6 pb-6 border-l border-muji-accent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">上午</div>
+                    <div class="font-medium"><i class="fa-solid fa-train-subway w-5 text-center mr-2 text-stone-400"></i>搭乘 U-Bahn U2 線前往紐倫堡機場</div>
+                </div>
+                <div class="timeline-item relative pl-6 border-l border-transparent">
+                    <div class="text-xs text-muji-accent font-bold mb-1">隨後</div>
+                    <div class="font-medium"><i class="fa-solid fa-plane-departure w-5 text-center mr-2 text-stone-400"></i>辦理登機與退稅，搭機返台</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="immigration" class="tab-content">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold border-l-4 border-stone-400 pl-3 text-stone-700" data-zh="通關用總行程表" data-en="Immigration Itinerary">通關用總行程表</h2>
+                <button onclick="toggleLang()" class="bg-stone-700 text-white px-3 py-1.5 rounded-md text-sm hover:bg-stone-600 transition shadow-sm">
+                    🔤 切換英文版
+                </button>
+            </div>
+            <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-stone-200">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-stone-100 text-stone-600">
+                        <tr>
+                            <th class="px-4 py-3" data-zh="日期" data-en="Date">日期</th>
+                            <th class="px-4 py-3" data-zh="城市/景點" data-en="City / Attractions">城市/景點</th>
+                            <th class="px-4 py-3" data-zh="住宿" data-en="Accommodation">住宿</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100 text-stone-800">
+                        <tr>
+                            <td class="px-4 py-3">7/26</td>
+                            <td class="px-4 py-3" data-zh="維也納 (美景宮, 卡爾教堂)" data-en="Vienna (Belvedere, Karlskirche)">維也納 (美景宮, 卡爾教堂)</td>
+                            <td class="px-4 py-3">Austria Trend Hotel Europa Wien</td>
+                        </tr>
+                        <tr class="bg-stone-50/50">
+                            <td class="px-4 py-3">7/27</td>
+                            <td class="px-4 py-3" data-zh="維也納 (霍夫堡, 藝術史博物館)" data-en="Vienna (Hofburg, Kunsthistorisches Museum)">維也納 (霍夫堡, 藝術史博物館)</td>
+                            <td class="px-4 py-3">Austria Trend Hotel Europa Wien</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3">7/28</td>
+                            <td class="px-4 py-3" data-zh="維也納 (國家圖書館, 歌劇院)" data-en="Vienna (State Library, State Opera)">維也納 (國家圖書館, 歌劇院)</td>
+                            <td class="px-4 py-3">Austria Trend Hotel Europa Wien</td>
+                        </tr>
+                        <tr class="bg-stone-50/50">
+                            <td class="px-4 py-3">7/29</td>
+                            <td class="px-4 py-3" data-zh="薩爾茲堡 (米拉貝爾宮, 莫札特廣場)" data-en="Salzburg (Mirabell Palace, Mozartplatz)">薩爾茲堡 (米拉貝爾宮, 莫札特廣場)</td>
+                            <td class="px-4 py-3">master Mirabell</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3">7/30</td>
+                            <td class="px-4 py-3" data-zh="薩爾茲堡 (大教堂, 霍亨薩爾茲堡要塞)" data-en="Salzburg (Cathedral, Hohensalzburg)">薩爾茲堡 (大教堂, 霍亨薩爾茲堡要塞)</td>
+                            <td class="px-4 py-3">master Mirabell</td>
+                        </tr>
+                        <tr class="bg-stone-50/50">
+                            <td class="px-4 py-3">7/31</td>
+                            <td class="px-4 py-3" data-zh="國王湖 -> 慕尼黑" data-en="Königssee -> Munich">國王湖 -> 慕尼黑</td>
+                            <td class="px-4 py-3">Munich Hotel (TBD)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3">8/1</td>
+                            <td class="px-4 py-3" data-zh="慕尼黑 (慕尼黑王宮, 老繪畫陳列館)" data-en="Munich (Residenz, Alte Pinakothek)">慕尼黑 (慕尼黑王宮, 老繪畫陳列館)</td>
+                            <td class="px-4 py-3">Munich Hotel (TBD)</td>
+                        </tr>
+                        <tr class="bg-stone-50/50">
+                            <td class="px-4 py-3">8/2</td>
+                            <td class="px-4 py-3" data-zh="新天鵝堡 -> 慕尼黑" data-en="Neuschwanstein -> Munich">新天鵝堡 -> 慕尼黑</td>
+                            <td class="px-4 py-3">Munich Hotel (TBD)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3">8/3</td>
+                            <td class="px-4 py-3" data-zh="紐倫堡 (皇帝堡, 審判博物館)" data-en="Nuremberg (Castle, Memorium)">紐倫堡 (皇帝堡, 審判博物館)</td>
+                            <td class="px-4 py-3">Nuremberg Hotel (TBD)</td>
+                        </tr>
+                        <tr class="bg-stone-50/50">
+                            <td class="px-4 py-3">8/4</td>
+                            <td class="px-4 py-3" data-zh="紐倫堡 (市立博物館, 工匠廣場)" data-en="Nuremberg (City Museum, Handwerkerhof)">紐倫堡 (市立博物館, 工匠廣場)</td>
+                            <td class="px-4 py-3">Nuremberg Hotel (TBD)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3">8/5</td>
+                            <td class="px-4 py-3" data-zh="紐倫堡 (日耳曼國家博物館)" data-en="Nuremberg (Germanisches Nationalmuseum)">紐倫堡 (日耳曼國家博物館)</td>
+                            <td class="px-4 py-3">Nuremberg Hotel (TBD)</td>
+                        </tr>
+                        <tr class="bg-stone-50/50">
+                            <td class="px-4 py-3">8/6</td>
+                            <td class="px-4 py-3" data-zh="從紐倫堡機場 (NUE) 離境" data-en="Departure from Nuremberg Airport (NUE)">從紐倫堡機場 (NUE) 離境</td>
+                            <td class="px-4 py-3">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tools" class="tab-content space-y-6">
+            <h2 class="text-2xl font-bold mb-4 border-l-4 border-muji-accent pl-3 text-muji-text">實用工具與筆記</h2>
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="font-bold mb-3"><i class="fa-solid fa-map-location-dot mr-2"></i>目的地 Google 地圖預設區</h3>
+                <div class="w-full h-64 bg-stone-100 rounded-lg flex items-center justify-center text-stone-400 border border-dashed border-stone-300">
+                    <p class="text-sm">https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3617.1517478051234!2d121.29446417604473!3d24.977937341235142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34681f215ea396a9%3A0xc68222a76f273b5!2z6Ie6Bfocu_6YGL6auY57Sa6auY57Sa57Sa6aa_!5e0!3m2!1szh-TW!2stw!4v1717220000000!5m2!1szh-TW!2stw
+</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="font-bold mb-3"><i class="fa-solid fa-list-check mr-2"></i>行李 Checklist</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><label class="flex items-center space-x-2"><input type="checkbox" class="accent-muji-accent w-4 h-4 text-muji-accent rounded border-gray-300"><span>我們這組成功了！！！</span></label></li>
+                    <li><label class="flex items-center space-x-2"><input type="checkbox" class="accent-muji-accent w-4 h-4 text-muji-accent rounded border-gray-300"><span>側背包</span></label></li>
+                    <li><label class="flex items-center space-x-2"><input type="checkbox" class="accent-muji-accent w-4 h-4 text-muji-accent rounded border-gray-300"><span>歐元現金與信用卡</span></label></li>
+                    <li><label class="flex items-center space-x-2"><input type="checkbox" class="accent-muji-accent w-4 h-4 text-muji-accent rounded border-gray-300"><span>歐洲規格轉接頭 (雙圓孔)</span></label></li>
+                    <li><label class="flex items-center space-x-2"><input type="checkbox" class="accent-muji-accent w-4 h-4 text-muji-accent rounded border-gray-300"><span>常備藥品與個人衣物</span></label></li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="font-bold mb-3"><i class="fa-solid fa-gift mr-2"></i>推薦伴手禮清單</h3>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="bg-stone-50 p-2 rounded border border-stone-100">莫札特巧克力 (Mirabell)</div>
+                    <div class="bg-stone-50 p-2 rounded border border-stone-100">小紅帽咖啡 (Julius Meinl)</div>
+                    <div class="bg-stone-50 p-2 rounded border border-stone-100">Manner 威化餅</div>
+                    <die class="bg-stone-50 p-2 rounded border border-stone-100">百靈油 (China Oel)</div>
+                    <div class="bg-stone-50 p-2 rounded border border-stone-100">德國發泡錠</div>
+                    <div class="bg-stone-50 p-2 rounded border border-stone-100">胡桃鉗/木製玩具 (紐倫堡)</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="taxiModal" class="fixed inset-0 bg-black/60 z-50 flex flex-col items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 transform translate-y-4 transition-transform duration-300" id="taxiModalContent">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-black">
+                    <i class="fa-solid fa-taxi text-xl"></i>
+                </div>
+                <button onclick="closeTaxiModal()" class="text-stone-400 hover:text-stone-800 text-2xl leading-none">&times;</button>
+            </div>
+            <p class="text-sm text-stone-500 font-bold mb-1">Please take me to:</p>
+            <h3 id="modalHotelName" class="text-2xl font-bold text-black mb-2 leading-tight">Hotel Name</h3>
+            <div class="bg-stone-100 p-4 rounded-xl mb-4 border border-stone-200">
+                <p id="modalHotelAddress" class="text-xl font-medium text-stone-800 break-words leading-snug">Hotel Address Example</p>
+            </div>
+            <button onclick="closeTaxiModal()" class="w-full bg-stone-800 text-white py-3 rounded-xl font-medium">關閉 Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-muji-accent', 'text-white');
+                btn.classList.add('bg-muji-light', 'text-muji-text');
+                // exception for tools/imm
+                if(btn.id === 'btn-immigration' || btn.id === 'btn-tools') {
+                    btn.classList.remove('bg-muji-light');
+                    btn.classList.add('bg-stone-300', 'text-stone-800');
+                }
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-muji-light', 'text-muji-text', 'bg-stone-300', 'text-stone-800');
+            activeBtn.classList.add('bg-muji-accent', 'text-white');
+
+            // Scroll nav to center active button
+            activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        // Translation logic
+        let isEnglish = false;
+        function toggleLang() {
+            isEnglish = !isEnglish;
+            const elements = document.querySelectorAll('[data-zh]');
+            elements.forEach(el => {
+                el.innerText = isEnglish ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+            });
+        }
+
+        // Taxi Modal logic
+        const modal = document.getElementById('taxiModal');
+        const modalContent = document.getElementById('taxiModalContent');
+        
+        function openTaxiModal(name, address) {
+            document.getElementById('modalHotelName').innerText = name;
+            document.getElementById('modalHotelAddress').innerText = address;
+            modal.classList.remove('hidden');
+            // small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('translate-y-4');
+            }, 10);
+        }
+
+        function closeTaxiModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('translate-y-4');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeTaxiModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
